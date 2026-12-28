@@ -7,7 +7,7 @@ cd /srv && sudo git clone -q -b "${BRANCH:-main}" "https://github.com/${REPO:-ro
 cd smm-panel-script && sudo cp config.sample.php config.php
 sudo mkdir data && sudo chown www-data data
 printf ':80 {\n    root * /srv/smm-panel-script/public\n    php_fastcgi unix//run/php/php-fpm.sock\n    file_server\n}\n' | sudo tee /etc/caddy/Caddyfile >/dev/null
-sudo systemctl reload caddy
+sudo systemctl restart caddy
 sudo -u www-data php /srv/smm-panel-script/cron.php
 
 bad=0
