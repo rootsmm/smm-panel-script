@@ -1,0 +1,28 @@
+{
+  "name": "rootsmm/smm-panel-script",
+  "description": "Free SMM panel script in PHP and SQLite, MIT license. Prepaid balance, one API v2 provider, automatic partial refunds and an API for your own resellers.",
+  "type": "project",
+  "license": "MIT",
+  "keywords": [
+    "smm",
+    "smm-panel",
+    "smm-panel-script",
+    "smm-api",
+    "reseller",
+    "child-panel",
+    "social-media-marketing"
+  ],
+  "homepage": "https://rootsmm.com/smm-panel-script",
+  "support": {
+    "issues": "https://github.com/rootsmm/smm-panel-script/issues",
+    "email": "support@rootsmm.com"
+  },
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-pdo_sqlite": "*"
+  },
+  "scripts": {
+    "test": "php tests/run.php"
+  }
+}
