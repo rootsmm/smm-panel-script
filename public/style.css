@@ -1,31 +1,53 @@
-:root { color-scheme: light dark; --ink: #16181d; --soft: #5b6270; --line: #dfe3ea; --back: #f6f7f9; --card: #fff; --main: #1f5eff; --note: #fff6d9; }
-@media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --soft: #a4abb8; --line: #333945; --back: #14161a; --card: #1d2026; --main: #7ea2ff; --note: #3a3110; } }
+/* To use your own colour, change --main (buttons), --link (text) and --tint (pale fill). */
+:root { color-scheme: light dark; --ink: #1e1f21; --text: rgba(27,31,38,.886); --soft: rgba(27,36,45,.62); --line: rgba(25,33,61,.086); --back: #fff; --fill: #f6f7f9; --main: #3182f6; --link: #2272eb; --tint: #ebf4ff; --note: #fef7e4; }
+@media (prefers-color-scheme: dark) { :root { --ink: #f6f8ff; --text: rgba(246,248,255,.886); --soft: rgba(232,238,246,.6); --line: rgba(226,233,255,.137); --back: #171719; --fill: #202022; --link: #4896ff; --tint: #212b41; --note: #3a3320; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--back); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-a { color: var(--main); }
-header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 14px max(16px, calc(50vw - 520px)); background: var(--card); border-bottom: 1px solid var(--line); }
-.name { font-weight: 700; color: inherit; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
-main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
-h1 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; }
-h2 { font-size: 20px; margin: 36px 0 8px; }
-label { display: block; font-size: 14px; color: var(--soft); }
-input { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
-button, .button { display: inline-block; min-height: 44px; padding: 10px 18px; border: 0; border-radius: 8px; background: var(--main); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
-@media (prefers-color-scheme: dark) { button, .button { color: #0c1330; } }
-.plain { min-height: 0; padding: 0; background: none; color: var(--main); font-weight: 400; text-decoration: underline; }
-:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
-.box { display: grid; gap: 14px; max-width: 460px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-.search, .row { display: flex; gap: 8px; align-items: end; margin: 0 0 16px; }
-.search label { flex: 1; max-width: 420px; }
-.row { margin: 0 0 8px; }
-.table { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
-th { font-size: 13px; color: var(--soft); }
+body { margin: 0; background: var(--back); color: var(--text); font: 500 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-underline-offset: 3px; }
+header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; align-items: center; min-height: 54px; padding: 0 max(24px, calc(50vw - 520px)); background: var(--back); }
+.name { flex: none; padding: 13px 0; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+nav { display: flex; align-items: center; max-width: calc(100% + 16px); margin: 0 -8px; overflow-x: auto; scrollbar-width: none; }
+nav a, nav .plain { flex: none; padding: 9px 8px; border-radius: 10px; color: var(--soft); font-size: 15px; font-weight: 600; line-height: 20px; text-decoration: none; }
+nav a:hover, nav .plain:hover { background: var(--fill); color: var(--ink); }
+main { max-width: 1088px; margin: 0 auto; padding: 16px 24px 72px; }
+h1 { margin: 0 0 20px; color: var(--ink); font-size: 26px; line-height: 35px; letter-spacing: -.02em; }
+h2 { margin: 48px 0 8px; color: var(--ink); font-size: 20px; line-height: 29px; letter-spacing: -.01em; }
+label { display: block; color: var(--soft); font-size: 13px; line-height: 19.5px; }
+input { display: block; width: 100%; height: 56px; margin-top: 6px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--fill); color: var(--ink); font: inherit; font-size: 17px; }
+input:focus { border-color: var(--main); outline: 2px solid var(--main); outline-offset: 0; }
+button, .button { display: inline-flex; align-items: center; justify-content: center; height: 56px; padding: 0 24px; border: 0; border-radius: 16px; background: var(--main); color: #fff; font: inherit; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .15s; }
+button:active, .button:active { transform: scale(.97); }
+td .button, td button { height: 38px; padding: 0 15px; border-radius: 10px; background: var(--tint); color: var(--link); font-size: 15px; }
+.plain, .plain:active { height: auto; background: none; transform: none; }
+:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+.box { display: grid; gap: 16px; max-width: 480px; }
+.box p { margin: 0; }
+.search, .row { display: flex; gap: 8px; align-items: end; margin: 0 0 20px; }
+.search label { flex: 1; max-width: 480px; }
+.row { flex-wrap: wrap; margin: 0; }
+.row + .row button { background: var(--tint); color: var(--link); }
+.table { margin: 0 -24px; padding: 0 24px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; font-variant-numeric: tabular-nums; }
+th, td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { padding-block: 9px; border: 0; background: var(--fill); color: var(--soft); font-size: 13px; font-weight: 500; white-space: nowrap; }
+th:first-child { border-radius: 10px 0 0 10px; }
+th:last-child { border-radius: 0 10px 10px 0; }
 tr:last-child td { border-bottom: 0; }
-td small { display: block; color: var(--soft); overflow-wrap: anywhere; }
-td input { min-width: 90px; }
-.say { padding: 12px 16px; background: var(--note); border-radius: 8px; }
-.big { font-size: 32px; font-weight: 700; margin: 0; }
-code { overflow-wrap: anywhere; }
+td small { display: block; color: var(--soft); font-size: 13px; overflow-wrap: anywhere; }
+td input { min-width: 100px; height: 38px; padding: 0 12px; border-radius: 10px; font-size: 15px; }
+.say { margin: 0 0 20px; padding: 14px 16px; border-radius: 14px; background: var(--note); }
+.big { margin: 0; color: var(--ink); font-size: 30px; font-weight: 700; line-height: 40px; letter-spacing: -.02em; }
+#total:not(:empty) { color: var(--ink); font-size: 22px; font-weight: 700; line-height: 31px; }
+code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font-size: 14px; overflow-wrap: anywhere; }
+@media (min-width: 700px) { h1 { margin: 24px 0; font-size: 30px; line-height: 40px; } .box { padding: 28px; border-radius: 20px; background: var(--fill); } .box input { background: var(--back); } .search input, .search button { height: 48px; border-radius: 14px; } }
+@media (max-width: 699px) {
+  /* the price list becomes rows: name and price, then quantity and the button. Wider tables scroll */
+  table:has(.button) thead, table:has(.button) td:first-child { display: none; }
+  table:has(.button), table:has(.button) tbody { display: block; }
+  tr:has(.button) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  tr:has(.button) td { padding: 0; border: 0; }
+  tr:has(.button) td:nth-child(2) { color: var(--ink); font-size: 16px; font-weight: 600; }
+  tr:has(.button) td:nth-child(3) { color: var(--ink); font-size: 17px; font-weight: 700; text-align: right; }
+  tr:has(.button) td:nth-child(4) { color: var(--soft); font-size: 13px; }
+  table:not(:has(.button)):has(th:nth-child(5)) { min-width: 680px; }
+}
