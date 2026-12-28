@@ -9,3 +9,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: php tests/run.php
+  install: # the server commands of rootsmm.com/guides/how-to-make-smm-panel-free, on a real Ubuntu
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq git caddy php-fpm php-curl php-sqlite3
+          cd /srv && sudo git clone -q -b "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY" smm-panel-script
+          cd smm-panel-script && sudo cp config.sample.php config.php
+          sudo mkdir data && sudo chown www-data data
+          printf ':8080 {\n    root * /srv/smm-panel-script/public\n    php_fastcgi unix//run/php/php-fpm.sock\n    file_server\n}\n' | sudo tee /etc/caddy/Caddyfile
+          sudo systemctl restart caddy && sudo -u www-data php /srv/smm-panel-script/cron.php
+          code() { curl -s -o /dev/null --path-as-is -w '%{http_code}' "http://localhost:8080$1"; }
+          for i in / /register /login /style.css; do test "$(code $i)" = 200 || { echo "$i: $(code $i)"; exit 1; }; done
+          for i in /config.php /../config.php /schema.sql /data/panel.sqlite /../data/panel.sqlite; do test "$(code $i)" = 404 -o "$(code $i)" = 400 || { echo "open: $i $(code $i)"; exit 1; }; done
+          curl -s http://localhost:8080/ | grep -o 'Test followers'
